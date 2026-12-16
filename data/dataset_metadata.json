@@ -1,0 +1,46 @@
+{
+  "dataset_version": "1.0.0",
+  "companies": 35,
+  "sectors": 5,
+  "filings": 105,
+  "fiscal_years": [
+    2023,
+    2024,
+    2025
+  ],
+  "chunks": 39151,
+  "table_chunks": 17975,
+  "source_elements": 72153,
+  "substantive_source_elements": 72069,
+  "source_coverage_pct": 100.0,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "embedding_dimension": 384,
+  "max_sequence_length": 512,
+  "files": {
+    "data/companies.csv": {
+      "sha256": "1986fb487c341ba29219674bcb4c2c81ce0b249eec7151a1068843e3ed9894ef",
+      "size_bytes": 1124
+    },
+    "data/filing_manifest.csv": {
+      "sha256": "64f00e6d0c1793652fcaaf3368a4aa99c2aec42bb685a092fa45eff7ae457672",
+      "size_bytes": 22904
+    },
+    "data/quality_report.csv": {
+      "sha256": "ddcefa27f1d16ad141cfd173464da88585b6052f959dad59fa9613975006410c",
+      "size_bytes": 26571
+    },
+    "data/corpus_summary.csv": {
+      "sha256": "bae98a7c491c6604c85d29d07d790ab89fc2f1e80e570fcc67212deb1b489312",
+      "size_bytes": 490
+    },
+    "data/processed/chunks.jsonl": {
+      "sha256": "8a1782be9a03760831a499908e447121cdc0f125b4d5833517cb314ee2aa359e",
+      "size_bytes": 161903031
+    },
+    "data/processed/sources.jsonl": {
+      "sha256": "2d1e64913bb57c46177420065814d1994a840c3cadc790ac26a6e86799daa63e",
+      "size_bytes": 84785114
+    }
+  }
+}

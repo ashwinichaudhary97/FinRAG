@@ -1,0 +1,36 @@
+ticker,company_name,sector,pilot
+AMZN,Amazon,Consumer Discretionary,1
+F,Ford,Consumer Discretionary,0
+HD,Home Depot,Consumer Discretionary,0
+MCD,McDonalds,Consumer Discretionary,0
+NKE,Nike,Consumer Discretionary,0
+SBUX,Starbucks,Consumer Discretionary,0
+TSLA,Tesla,Consumer Discretionary,0
+COP,ConocoPhillips,Energy,0
+EOG,EOG Resources,Energy,0
+HAL,Halliburton,Energy,0
+OXY,Occidental Petroleum,Energy,0
+SLB,SLB,Energy,0
+VLO,Valero Energy,Energy,0
+XOM,ExxonMobil,Energy,1
+AXP,American Express,Financials,0
+BAC,Bank of America,Financials,0
+BLK,BlackRock,Financials,0
+GS,Goldman Sachs,Financials,0
+JPM,JPMorgan Chase,Financials,1
+PYPL,PayPal,Financials,0
+V,Visa,Financials,0
+ABT,Abbott Laboratories,Healthcare,0
+CVS,CVS Health,Healthcare,0
+GILD,Gilead Sciences,Healthcare,0
+JNJ,Johnson & Johnson,Healthcare,0
+LLY,Eli Lilly,Healthcare,0
+PFE,Pfizer,Healthcare,1
+UNH,UnitedHealth Group,Healthcare,0
+AAPL,Apple,Technology,1
+ADBE,Adobe,Technology,0
+AMD,Advanced Micro Devices,Technology,0
+CRM,Salesforce,Technology,0
+MSFT,Microsoft,Technology,0
+NVDA,NVIDIA,Technology,0
+ORCL,Oracle,Technology,0

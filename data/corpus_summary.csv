@@ -1,0 +1,6 @@
+sector,companies,filings,pages,chunks,table_chunks,source_elements,substantive_elements,uncovered_elements,min_source_coverage_pct,max_chunk_tokens,processing_seconds
+Consumer Discretionary,7,21,2177,6090,2630,11232,11225,0,100.0,512,59.272
+Energy,7,21,2584,6994,4428,13361,13335,0,100.0,512,80.863
+Financials,7,21,3886,13068,5827,23089,23051,0,100.0,512,149.272
+Healthcare,7,21,2526,7653,3106,13189,13176,0,100.0,512,77.82
+Technology,7,21,2027,5346,1984,11282,11282,0,100.0,509,65.6

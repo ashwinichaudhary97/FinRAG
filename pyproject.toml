@@ -2,7 +2,14 @@
 name = "finrag"
 version = "0.1.0"
 requires-python = ">=3.11.9"
-dependencies = []
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "edgartools>=6.6.0",
+    "langchain-text-splitters>=1.2.0",
+    "pandas>=3.1.2",
+    "sec2md==0.1.25",
+    "transformers>=5.27.1",
+]
 
 [dependency-groups]
 dev = [

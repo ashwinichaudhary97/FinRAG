@@ -1,35 +1,58 @@
-# FinRAG
+﻿# FinRAG
 
-An evidence-grounded financial research assistant using Retrieval-Augmented
-Generation over SEC 10-K filings.
+A financial retrieval-augmented generation project focused on
+SEC 10-K filings, financial evidence and source-grounded answers.
 
-## Planned Scope
+## Corpus
 
-- 35 companies across 5 sectors
-- Fiscal years 2023-2025
-- 105 annual filings
-- Verifiable SEC citations
-- Hallucination mitigation and abstention
-- Retrieval baseline comparisons
-- Reproducible evaluation and failure analysis
+| Metric | Value |
+| --- | ---: |
+| Companies | 35 |
+| Industry sectors | 5 |
+| Fiscal years | 2023-2025 |
+| SEC 10-K filings | 105 |
+| Retrieval chunks | 39,151 |
+| Table-containing chunks | 17,975 |
+| Substantive source-element coverage | 100% |
+| Token-limit violations | 0 |
 
-## Development Setup
+## Data Pipeline
 
-Requires Python 3.11.9 and uv.
+```mermaid
+flowchart LR
+    A[SEC EDGAR] --> B[EdgarTools]
+    B --> C[SEC2MD]
+    C --> D[Table-aware chunking]
+    D --> E[Token validation]
+    E --> F[Validated corpus]
+```
 
-```powershell
+- Extracted financial text and tables from original SEC filings.
+- Preserved company, fiscal year and source metadata.
+- Enforced the embedding model's 512-token sequence limit.
+- Retained parent-source references for financial evidence traceability.
+
+## Technology Stack
+
+| Technology | Purpose |
+| --- | --- |
+| Python 3.11 | Core implementation |
+| EdgarTools | SEC filing acquisition |
+| SEC2MD | Financial document parsing and chunking |
+| LangChain Text Splitters | Oversized prose handling |
+| Hugging Face Transformers | Tokenizer-based validation |
+| uv | Dependency management |
+| Ruff, Pytest | Code quality and testing |
+| GitHub Actions | Continuous integration |
+
+## Setup
+
+```bash
+git clone https://github.com/ashwinichaudhary97/FinRAG.git
+cd FinRAG
 uv sync --locked
 ```
 
-## Development Checks
+## Documentation
 
-```powershell
-uv run ruff check .
-uv run ruff format --check .
-uv run pytest
-```
-
-## Project Status
-
-Under development. Evaluation results and deployment links will be
-published after implementation and verification.
+- [Corpus and preprocessing](docs/preprocessing.md)
