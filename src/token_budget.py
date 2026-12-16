@@ -3,9 +3,7 @@ from functools import lru_cache
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from transformers import AutoTokenizer
 
-MODEL_NAME = "BAAI/bge-small-en-v1.5"
-MODEL_REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
-TOKEN_LIMIT = 512
+from src.model_config import MODEL_NAME, MODEL_REVISION, TOKEN_LIMIT
 
 
 @lru_cache(maxsize=1)

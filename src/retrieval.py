@@ -6,7 +6,7 @@ from functools import cached_property
 from time import perf_counter
 from typing import Any, Literal
 
-from src.token_budget import MODEL_NAME, MODEL_REVISION
+from src.model_config import MODEL_NAME, MODEL_REVISION
 
 SPARSE_MODEL = "Qdrant/bm25"
 
