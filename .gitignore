@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Generated data and artifacts
+data/raw/
+data/processed/
+artifacts/
+*.log
+
+# Operating system
+Thumbs.db
+.DS_Store
