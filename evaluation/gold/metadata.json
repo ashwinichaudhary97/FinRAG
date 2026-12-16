@@ -1,0 +1,51 @@
+{
+  "benchmark_version": "1.0.0",
+  "status": "draft",
+  "target_questions": 100,
+  "target_splits": {
+    "dev": 60,
+    "test": 40
+  },
+  "category_distribution": {
+    "factual_qualitative": {
+      "dev": 12,
+      "test": 8
+    },
+    "financial_table": {
+      "dev": 12,
+      "test": 8
+    },
+    "numerical_reasoning": {
+      "dev": 9,
+      "test": 6
+    },
+    "multi_year": {
+      "dev": 9,
+      "test": 6
+    },
+    "multi_company": {
+      "dev": 9,
+      "test": 6
+    },
+    "cross_sector": {
+      "dev": 3,
+      "test": 2
+    },
+    "unanswerable": {
+      "dev": 6,
+      "test": 4
+    }
+  },
+  "ground_truth": "original_sec_filings",
+  "initial_corpus_version": "1.0.0",
+  "evidence_logic": {
+    "between_groups": "AND",
+    "within_group": "OR"
+  },
+  "numeric_tolerance": "absolute_after_unit_normalization",
+  "relevance_grades": {
+    "0": "irrelevant",
+    "1": "partial_evidence",
+    "2": "direct_evidence"
+  }
+}

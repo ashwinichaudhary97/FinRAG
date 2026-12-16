@@ -1,0 +1,492 @@
+{
+  "type": "object",
+  "properties": {
+    "question_id": {
+      "type": "string",
+      "pattern": "^FIN-\\d{3}$"
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "test"
+      ]
+    },
+    "category": {
+      "enum": [
+        "factual_qualitative",
+        "financial_table",
+        "numerical_reasoning",
+        "multi_year",
+        "multi_company",
+        "cross_sector",
+        "unanswerable"
+      ]
+    },
+    "difficulty": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tickers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "fiscal_years": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "sectors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "answerable": {
+      "type": "boolean"
+    },
+    "answer_type": {
+      "enum": [
+        "text",
+        "numeric",
+        "comparison",
+        "abstention"
+      ]
+    },
+    "reference_answer": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "numeric_answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "metric": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ticker": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fiscal_year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "absolute_tolerance": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Absolute tolerance in the specified unit after unit normalization."
+          }
+        },
+        "required": [
+          "metric",
+          "value",
+          "unit",
+          "scope",
+          "ticker",
+          "fiscal_year",
+          "absolute_tolerance"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "calculation": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "formula": {
+              "type": "string",
+              "minLength": 1
+            },
+            "operands": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "value": {
+                    "type": "number"
+                  },
+                  "unit": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence_group_id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "name",
+                  "value",
+                  "unit",
+                  "evidence_group_id"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "formula",
+            "operands"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_fact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "evidence_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ticker": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "filing_fiscal_year": {
+                  "type": "integer",
+                  "enum": [
+                    2023,
+                    2024,
+                    2025
+                  ]
+                },
+                "fact_fiscal_years": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 0,
+                  "uniqueItems": true
+                },
+                "accession_number": {
+                  "type": "string",
+                  "pattern": "^\\d{10}-\\d{2}-\\d{6}$"
+                },
+                "filing_url": {
+                  "type": "string",
+                  "pattern": "^https://www\\.sec\\.gov/Archives/"
+                },
+                "section": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "excerpt": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "scope": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "evidence_id",
+                "ticker",
+                "filing_fiscal_year",
+                "fact_fiscal_years",
+                "accession_number",
+                "filing_url",
+                "section",
+                "locator",
+                "excerpt",
+                "scope",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "group_id",
+          "required_fact",
+          "alternatives"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "unanswerable_reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "verification_status": {
+      "enum": [
+        "pending",
+        "verified"
+      ]
+    }
+  },
+  "required": [
+    "question_id",
+    "split",
+    "category",
+    "difficulty",
+    "question",
+    "tickers",
+    "fiscal_years",
+    "sectors",
+    "answerable",
+    "answer_type",
+    "reference_answer",
+    "numeric_answers",
+    "calculation",
+    "evidence_groups",
+    "unanswerable_reason",
+    "verification_status"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FinRAG Golden Question",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "answerable": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reference_answer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_groups": {
+            "minItems": 1
+          },
+          "unanswerable_reason": {
+            "type": "null"
+          },
+          "answer_type": {
+            "enum": [
+              "text",
+              "numeric",
+              "comparison"
+            ]
+          },
+          "category": {
+            "not": {
+              "const": "unanswerable"
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reference_answer": {
+            "type": "null"
+          },
+          "evidence_groups": {
+            "maxItems": 0
+          },
+          "numeric_answers": {
+            "maxItems": 0
+          },
+          "calculation": {
+            "type": "null"
+          },
+          "unanswerable_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "answer_type": {
+            "const": "abstention"
+          },
+          "category": {
+            "const": "unanswerable"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "answer_type": {
+            "const": "numeric"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "numeric_answers": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "numerical_reasoning"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "calculation": {
+            "type": "object",
+            "properties": {
+              "formula": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operands": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "evidence_group_id": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "value",
+                    "unit",
+                    "evidence_group_id"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "formula",
+              "operands"
+            ],
+            "additionalProperties": false
+          },
+          "numeric_answers": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}
